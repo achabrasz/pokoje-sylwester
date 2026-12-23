@@ -9,11 +9,11 @@
   // Console Easter Egg for any programmer friend pressing F12
   try {
     console.log(
-      '%c👀 Widzę, że zaglądasz w F12 cwaniaczku! xD',
+      '%cWidzę, że zaglądasz w F12 cwaniaczku! xD',
       'font-size:18px;font-weight:bold;color:#188038;'
     );
     console.log(
-      '%cW źródle strony nie ma prawdziwych pokoi — zamiast kombinować w DevToolsach, kliknij "Zapłać 125,00 zł" jak człowiek 😎🥂',
+      '%cW źródle strony nie ma prawdziwych pokoi — zamiast kombinować w DevToolsach, kliknij "Zapłać 125,00 zł" jak człowiek',
       'font-size:13px;color:#334155;'
     );
   } catch (_) {}
@@ -335,11 +335,11 @@
       e.preventDefault();
       const act = el.getAttribute('data-locked-action');
       if (act === 'tabs') {
-        triggerPaywallNudge(`🔒 Przełączanie arkuszy wymaga opłacenia dostępu (${AMOUNT_FORMATTED} zł).`);
+        triggerPaywallNudge(`Przełączanie arkuszy wymaga opłacenia dostępu (${AMOUNT_FORMATTED} zł).`);
       } else if (act === 'Udostępnij') {
-        triggerPaywallNudge(`🔒 Udostępnianie zablokowane — najpierw opłać swój dostęp (${AMOUNT_FORMATTED} zł)!`);
+        triggerPaywallNudge(`Udostępnianie zablokowane — najpierw opłać swój dostęp (${AMOUNT_FORMATTED} zł)!`);
       } else {
-        triggerPaywallNudge(`🔒 Edycja i podgląd komórek dostępne po wpłacie ${AMOUNT_FORMATTED} zł.`);
+        triggerPaywallNudge(`Edycja i podgląd komórek dostępne po wpłacie ${AMOUNT_FORMATTED} zł.`);
       }
     });
   });
@@ -450,7 +450,7 @@
     if (!val) {
       guestNameInput.classList.add('input-error');
       guestNameInput.focus();
-      triggerPaywallNudge('👆 Wpisz najpierw swoje imię, aby odblokować pokoje!');
+      triggerPaywallNudge('Wpisz najpierw swoje imię, aby odblokować pokoje!');
       return null;
     }
     guestNameInput.classList.remove('input-error');
@@ -503,12 +503,12 @@
       recordGuestName(name);
       alreadyPaidBtn.disabled = true;
       const orig = alreadyPaidBtn.textContent;
-      alreadyPaidBtn.textContent = '⏳ Weryfikacja przelewu na liście…';
+      alreadyPaidBtn.textContent = 'Weryfikacja przelewu na liście…';
       setTimeout(() => {
         alreadyPaidBtn.disabled = false;
         alreadyPaidBtn.textContent = orig;
         triggerPaywallNudge(
-          `⚠️ Nie znaleziono automatycznego księgowania dla „${name}” — potwierdź metodę w bramce!`
+          `Nie znaleziono automatycznego księgowania dla „${name}” — potwierdź metodę w bramce!`
         );
         setTimeout(() => {
           transitionToCheckout('Otwieranie bramki weryfikacji płatności…');
@@ -538,25 +538,25 @@
   function getQuipForCategory(category, methodName) {
     switch (category) {
       case 'blik':
-        return `Spokojnie, chowaj ten kodzik BLIK — tu nic się nie wpisuje! 😂 Ale jak jeszcze nie puściłeś/aś ${AMOUNT} zł za sylwestra, to skoro masz już telefon w ręku… 👀💸`;
+        return `Spokojnie, chowaj ten kodzik BLIK — tu nic się nie wpisuje! Ale jak jeszcze nie puściłeś/aś ${AMOUNT} zł za sylwestra, to skoro masz już telefon w ręku...`;
       case 'apple':
-        return `Spokojnie, Face ID dzisiaj nic Ci z konta nie ściągnie! 😂 Chociaż jak jeszcze wisisz ${AMOUNT} zł za sylwestra, to zwykły przelewik pamiętaj puścić 👀🥂`;
+        return `Spokojnie, Face ID dzisiaj nic Ci z konta nie ściągnie! Chociaż jak jeszcze wisisz ${AMOUNT} zł za sylwestra, to zwykły przelewik pamiętaj puścić.`;
       case 'google':
-        return `Luzik, Google Pay nic nie obciążył! 😂 Ale jeśli Twoje ${AMOUNT} zł za sylwestra jeszcze nie poleciało, to traktuj to jako przyjazną przypominajkę 👀💸`;
+        return `Luzik, Google Pay nic nie obciążył! Ale jeśli Twoje ${AMOUNT} zł za sylwestra jeszcze nie poleciało, to traktuj to jako przyjazną przypominajkę.`;
       case 'card':
-        return `Chowaj kartę do portfela, numerów nie zbieramy! 😂 Ale o normalnym przelewie ${AMOUNT} zł za sylwestra pamiętaj, jeśli jeszcze nie poszedł 👀🥂`;
+        return `Chowaj kartę do portfela, numerów nie zbieramy! Ale o normalnym przelewie ${AMOUNT} zł za sylwestra pamiętaj, jeśli jeszcze nie poszedł.`;
       case 'paypo':
-        return `Serio chciałeś/aś wziąć sylwestra za ${AMOUNT} zł na odroczoną płatność „kup teraz, zapłać w styczniu”?! Szanuję za kreatywność xD 🥂`;
+        return `Serio chciałeś/aś wziąć sylwestra za ${AMOUNT} zł na odroczoną płatność „kup teraz, zapłać w styczniu”?! Szanuję za kreatywność xD`;
       case 'raty':
-        return `${AMOUNT} zł rozłożone na 10 rat po ${RATA_FORMATTED} zł miesięcznie?! Rekin finansjery xD 🦈 (ale normalny przelew za sylwestra pamiętaj puścić 👀)`;
+        return `${AMOUNT} zł rozłożone na 10 rat po ${RATA_FORMATTED} zł miesięcznie?! Rekin finansjery xD (ale normalny przelew za sylwestra pamiętaj puścić).`;
       case 'druczek':
-        return `Przelew tradycyjny na poczcie?! Zanim by doszedł, to byłby już Sylwester 2028 xD 📮 Pokoje wpadną normalnie!`;
+        return `Przelew tradycyjny na poczcie?! Zanim by doszedł, to byłby już Sylwester 2028 xD Pokoje wpadną normalnie!`;
       case 'paypal':
       case 'revolut':
-        return `Spokojnie, ${methodName} dzisiaj odpoczywa! 😂 Rozpiska pokoi zaraz wleci normalnie za darmo (tylko pamiętaj o przelewie ${AMOUNT} zł za sylwestra, jak jeszcze nie poszedł 👀).`;
+        return `Spokojnie, ${methodName} dzisiaj odpoczywa! Rozpiska pokoi zaraz wleci normalnie za darmo (tylko pamiętaj o przelewie ${AMOUNT} zł za sylwestra, jak jeszcze nie poszedł).`;
       case 'bank':
       default:
-        return `Spokojnie, do banku (${methodName}) Cię nie przekierujemy! 😂 Pokoje zaraz wpadną normalnie — a jak jeszcze nie przelałeś/aś ${AMOUNT} zł za sylwestra, to wiesz co robić 👀💸`;
+        return `Spokojnie, do banku (${methodName}) Cię nie przekierujemy! Pokoje zaraz wpadną normalnie — a jak jeszcze nie przelałeś/aś ${AMOUNT} zł za sylwestra, to wiesz co robić.`;
     }
   }
 

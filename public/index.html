@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <!-- =========================================================
@@ -52,7 +52,7 @@
             <span class="gs-cloud-badge hide-sm" title="Zapisano w chmurze">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H7a4 4 0 0 1-.8-7.92A5.5 5.5 0 0 1 16.8 9.5a3.5 3.5 0 0 1 .7 6.93"/><polyline points="9 14.5 11 16.5 15 12.5"/></svg>
             </span>
-            <span class="gs-lock-chip">🔒 Chroniony</span>
+            <span class="gs-lock-chip">Chroniony</span>
           </div>
 
           <nav class="gs-menubar hide-mobile" aria-label="Menu arkusza">
@@ -92,11 +92,11 @@
     <!-- Formatting Toolbar (matches Google Sheets rounded blue-grey pill toolbar) -->
     <div class="gs-toolbar-wrap">
       <div class="gs-toolbar" data-locked-action="toolbar">
-        <span class="tb-pill">🔍 <span class="hide-xs">Menu</span></span>
+        <span class="tb-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="vertical-align:-1px"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> <span class="hide-xs">Menu</span></span>
         <span class="tb-sep"></span>
         <span class="tb-item">↶</span>
         <span class="tb-item">↷</span>
-        <span class="tb-item hide-xs">🖨️</span>
+        <span class="tb-item hide-xs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="vertical-align:-2px"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
         <span class="tb-sep hide-xs"></span>
         <span class="tb-item">100% ▾</span>
         <span class="tb-sep"></span>
@@ -116,7 +116,7 @@
         <span class="tb-item tb-strike hide-xs">S</span>
         <span class="tb-item tb-color">A</span>
         <span class="tb-sep hide-xs"></span>
-        <span class="tb-item hide-xs">🪣</span>
+        <span class="tb-item hide-xs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="vertical-align:-2px"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z"/><path d="M20 14c.8 1.2 2 2.4 2 3.5a2 2 0 0 1-4 0c0-1.1 1.2-2.3 2-3.5z"/></svg></span>
         <span class="tb-item hide-xs">⊞</span>
         <span class="tb-item hide-sm">≡ ▾</span>
         <span class="tb-item hide-sm">Σ</span>
@@ -129,7 +129,7 @@
       <div class="gs-fx">fx</div>
       <div class="gs-formula-val">
         <span class="blurred-inline">pary sylwester</span>
-        <span class="formula-lock-note">🔒 <span class="hide-xs">Podgląd wymaga opłacenia składki</span><span class="show-xs-inline">Wymagana wpłata</span> (<span class="js-amount-inline">125</span> zł)</span>
+        <span class="formula-lock-note"><span class="hide-xs">Podgląd wymaga opłacenia składki</span><span class="show-xs-inline">Wymagana wpłata</span> (<span class="js-amount-inline">125</span> zł)</span>
       </div>
     </div>
 
@@ -149,7 +149,7 @@
           <table class="devtools-decoy" aria-hidden="true">
             <tbody>
               <tr><td>F12 nic tu nie da cwaniaczku xD</td><td>Najpierw 125 zł za sylwestra!</td></tr>
-              <tr><td>Pokój 404: Brak Przelewu</td><td>Miła próba z Inspect Element 😎</td></tr>
+              <tr><td>Pokój 404: Brak Przelewu</td><td>Miła próba z Inspect Element</td></tr>
               <tr><td>Spanie w wannie (0 zł)</td><td>Kliknij przycisk Zapłać jak człowiek xD</td></tr>
             </tbody>
           </table>
@@ -164,7 +164,7 @@
         <section class="paywall-card" id="paywallCard" role="dialog" aria-labelledby="paywallTitle">
           <!-- Toast feedback when user clicks locked toolbar/tabs -->
           <div class="paywall-nudge" id="paywallNudge" aria-live="polite">
-            🔒 Najpierw odblokuj arkusz, aby przeglądać zakładki i komórki!
+            Najpierw odblokuj arkusz, aby przeglądać zakładki i komórki!
           </div>
 
           <div class="paywall-badge-row">
@@ -195,7 +195,7 @@
           <div class="paywall-summary">
             <div class="pw-row">
               <span class="pw-label">Dokument</span>
-              <span class="pw-val">📄 Pokoje (Arkusz1 + Arkusz2)</span>
+              <span class="pw-val">Pokoje (Arkusz1 + Arkusz2)</span>
             </div>
             <div class="pw-row">
               <span class="pw-label">Status dostępu</span>
@@ -249,7 +249,7 @@
         <span class="tab-caret">▾</span>
       </button>
       <div class="gs-footer-right hide-xs">
-        <span>🔒 Widok chroniony paywallem</span>
+        <span>Widok chroniony paywallem</span>
       </div>
     </footer>
   </div>
@@ -298,7 +298,9 @@
       <aside class="pg-sidebar">
         <div class="pg-order-card">
           <div class="pg-merchant-header">
-            <div class="pg-merchant-icon">🥂</div>
+            <div class="pg-merchant-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a1c" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+            </div>
             <div>
               <div class="pg-label-muted">Odbiorca płatności</div>
               <div class="pg-merchant-name">Sylwester — Rozpiska Pokoi</div>
@@ -430,12 +432,12 @@
       </h2>
 
       <p class="prank-quip" id="prankQuip">
-        Spokojnie, chowaj ten kodzik — tu nic się nie płaci! Ale jak jeszcze nie przelałeś/aś tych 125 zł za sylwestra, to potraktuj to jako subtelną przypominajkę 👀💸
+        Spokojnie, chowaj ten kodzik — tu nic się nie płaci! Ale jak jeszcze nie przelałeś/aś tych 125 zł za sylwestra, to potraktuj to jako subtelną przypominajkę.
       </p>
 
       <div class="prank-actions">
         <button type="button" id="tryAnotherMethodBtn" class="prank-btn-primary">
-          Sprawdź inną metodę płatności 😂
+          Sprawdź inną metodę płatności
         </button>
         <button type="button" id="prankBackSheetBtn" class="prank-btn-secondary">
           Wróć do wyblurowanego arkusza
@@ -451,7 +453,7 @@
     <div class="names-modal-card">
       <div class="names-modal-header">
         <div>
-          <h3 id="namesModalTitle" class="names-modal-title">📋 Zapłacili</h3>
+          <h3 id="namesModalTitle" class="names-modal-title">Zapłacili</h3>
         </div>
         <span class="names-count-badge" id="namesCountBadge">0</span>
       </div>
@@ -461,12 +463,12 @@
       </div>
 
       <div class="names-modal-actions">
-        <button type="button" id="refreshNamesBtn" class="names-btn-refresh">🔄 Odśwież</button>
+        <button type="button" id="refreshNamesBtn" class="names-btn-refresh">Odśwież</button>
         <button type="button" id="closeNamesBtn" class="names-btn-close">Zamknij</button>
       </div>
     </div>
   </div>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
