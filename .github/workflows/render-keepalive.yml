@@ -1,0 +1,25 @@
+name: Render Keep-Alive Ping (opcjonalny dla Web Service)
+
+# UWAGA: Jeśli wdrożysz projekt na Renderze jako "Static Site" (lub przez render.yaml Blueprint),
+# ten workflow NIE JEST w ogóle potrzebny — Static Site na Renderze jest darmowy i NIGDY nie zasypia!
+# Ten workflow przydaje się wyłącznie wtedy, gdybyś wdrożył aplikację jako "Web Service" (Node.js):
+# wystarczy w GitHub -> Settings -> Secrets and variables -> Actions -> Variables dodać zmienną:
+# RENDER_APP_URL = https://twoja-nazwa.onrender.com
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    if: ${{ vars.RENDER_APP_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render /health endpoint
+        run: |
+          URL="${{ vars.RENDER_APP_URL }}"
+          URL="${URL%/}/health"
+          echo "Pinging $URL ..."
+          curl -fsSL --max-time 20 "$URL"
+          echo ""

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Pokoje - Arkusze</title>
+  <meta name="description" content="Rozpiska pokoi — Sylwester. Dokument udostępniony do przeglądania." />
+
+  <!-- Open Graph (Messenger / WhatsApp / Discord preview looks like a real shared sheet!) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pokoje - Arkusze" />
+  <meta property="og:description" content="Rozpiska pokoi — Sylwester (Arkusz1). Kliknij, aby otworzyć dokument." />
+  <meta property="og:image" content="./og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f9fbfd" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <!-- =========================================================
+       VIEW 1: FAKE GOOGLE SHEETS / EXCEL WITH BLURRED ROOMS
+       ========================================================= -->
+  <div id="sheetView" class="view active" aria-label="Widok arkusza Pokoje">
+    <!-- Top Google Sheets Header -->
+    <header class="gs-header">
+      <div class="gs-header-left">
+        <div class="gs-logo" aria-hidden="true" data-locked-action="menu">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <rect x="5" y="2" width="30" height="36" rx="4" fill="#188038" />
+            <path d="M25 2l10 10h-7a3 3 0 0 1-3-3V2z" fill="#81c995" />
+            <rect x="10.5" y="16.5" width="19" height="14" rx="1.2" fill="none" stroke="#fff" stroke-width="1.8" />
+            <line x1="10.5" y1="21.2" x2="29.5" y2="21.2" stroke="#fff" stroke-width="1.5" />
+            <line x1="10.5" y1="25.8" x2="29.5" y2="25.8" stroke="#fff" stroke-width="1.5" />
+            <line x1="18.2" y1="16.5" x2="18.2" y2="30.5" stroke="#fff" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <div class="gs-title-block">
+          <div class="gs-title-row">
+            <span class="gs-doc-title">Pokoje</span>
+            <button type="button" class="gs-icon-btn hide-xs" data-locked-action="star" title="Oznacz gwiazdką" aria-label="Oznacz gwiazdką">☆</button>
+            <button type="button" class="gs-icon-btn hide-sm" data-locked-action="folder" title="Przenieś" aria-label="Folder">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            </button>
+            <span class="gs-cloud-badge hide-sm" title="Zapisano w chmurze">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H7a4 4 0 0 1-.8-7.92A5.5 5.5 0 0 1 16.8 9.5a3.5 3.5 0 0 1 .7 6.93"/><polyline points="9 14.5 11 16.5 15 12.5"/></svg>
+            </span>
+            <span class="gs-lock-chip">🔒 Chroniony</span>
+          </div>
+
+          <nav class="gs-menubar hide-mobile" aria-label="Menu arkusza">
+            <button type="button" data-locked-action="Plik">Plik</button>
+            <button type="button" data-locked-action="Edytuj">Edytuj</button>
+            <button type="button" data-locked-action="Widok">Widok</button>
+            <button type="button" data-locked-action="Wstaw">Wstaw</button>
+            <button type="button" data-locked-action="Formatuj">Formatuj</button>
+            <button type="button" data-locked-action="Dane">Dane</button>
+            <button type="button" data-locked-action="Narzędzia">Narzędzia</button>
+            <button type="button" data-locked-action="Rozszerzenia">Rozszerzenia</button>
+            <button type="button" data-locked-action="Pomoc">Pomoc</button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="gs-header-right">
+        <!-- Active viewers bubbles (makes it look super alive!) -->
+        <div class="gs-viewers" title="4 osoby przeglądają teraz ten arkusz">
+          <span class="viewer-avatar v-pink" title="Anonimowa Kapibara">🦫</span>
+          <span class="viewer-avatar v-teal" title="Anonimowy Szop">🦝</span>
+          <span class="viewer-avatar v-amber hide-xs" title="Anonimowy Lis">🦊</span>
+          <span class="viewer-count">+3</span>
+        </div>
+
+        <button type="button" class="gs-icon-btn hide-mobile" data-locked-action="history" title="Historia zmian" aria-label="Historia">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        </button>
+        <button type="button" class="gs-icon-btn hide-mobile" data-locked-action="comments" title="Komentarze" aria-label="Komentarze">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+
+        <button type="button" class="gs-share-btn" data-locked-action="Udostępnij">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>Udostępnij</span>
+        </button>
+
+        <div class="gs-user-ring" title="Właściciel dokumentu">
+          <span class="gs-user-avatar">A</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Formatting Toolbar (matches Google Sheets rounded blue-grey pill toolbar) -->
+    <div class="gs-toolbar-wrap">
+      <div class="gs-toolbar" data-locked-action="toolbar">
+        <span class="tb-pill">🔍 <span class="hide-xs">Menu</span></span>
+        <span class="tb-sep"></span>
+        <span class="tb-item">↶</span>
+        <span class="tb-item">↷</span>
+        <span class="tb-item hide-xs">🖨️</span>
+        <span class="tb-sep hide-xs"></span>
+        <span class="tb-item">100% ▾</span>
+        <span class="tb-sep"></span>
+        <span class="tb-item">zł</span>
+        <span class="tb-item">%</span>
+        <span class="tb-item hide-sm">.00</span>
+        <span class="tb-item hide-sm">123</span>
+        <span class="tb-sep hide-sm"></span>
+        <span class="tb-item tb-font hide-sm">Domyślna... ▾</span>
+        <span class="tb-sep hide-sm"></span>
+        <span class="tb-item">−</span>
+        <span class="tb-box">10</span>
+        <span class="tb-item">+</span>
+        <span class="tb-sep"></span>
+        <span class="tb-item tb-bold">B</span>
+        <span class="tb-item tb-italic">I</span>
+        <span class="tb-item tb-strike hide-xs">S</span>
+        <span class="tb-item tb-color">A</span>
+        <span class="tb-sep hide-xs"></span>
+        <span class="tb-item hide-xs">🪣</span>
+        <span class="tb-item hide-xs">⊞</span>
+        <span class="tb-item hide-sm">≡ ▾</span>
+        <span class="tb-item hide-sm">Σ</span>
+      </div>
+    </div>
+
+    <!-- Formula Bar -->
+    <div class="gs-formulabar" data-locked-action="formula">
+      <div class="gs-cell-ref">A1 <span class="caret">▾</span></div>
+      <div class="gs-fx">fx</div>
+      <div class="gs-formula-val">
+        <span class="blurred-inline">pary sylwester</span>
+        <span class="formula-lock-note">🔒 <span class="hide-xs">Podgląd wymaga opłacenia składki</span><span class="show-xs-inline">Wymagana wpłata</span> (<span class="js-amount-inline">125</span> zł)</span>
+      </div>
+    </div>
+
+    <!-- Main Spreadsheet Grid + Blur + Paywall Overlay -->
+    <main class="gs-workspace">
+      <!-- Crisp Column Headers (A..W) -->
+      <div class="gs-grid-shell">
+        <div class="gs-corner"></div>
+        <div class="gs-col-headers" id="colHeaders" aria-hidden="true"></div>
+        <div class="gs-row-headers" id="rowHeaders" aria-hidden="true"></div>
+
+        <!-- Blurred Grid Viewport -->
+        <div class="gs-canvas-viewport" id="canvasViewport">
+          <canvas id="sheetCanvas" aria-hidden="true"></canvas>
+
+          <!-- Live moving collaborator selection cursor behind frosted glass for realism -->
+          <div class="live-cursor cursor-one" id="liveCursor1" aria-hidden="true">
+            <span class="live-cursor-tag">Anonimowa Kapibara</span>
+          </div>
+          <div class="live-cursor cursor-two" id="liveCursor2" aria-hidden="true">
+            <span class="live-cursor-tag">Anonimowy Szop</span>
+          </div>
+
+          <!-- Hidden Anti-DevTools Easter Egg Table (if any nerdy friend presses F12 to inspect DOM!) -->
+          <table class="devtools-decoy" aria-hidden="true">
+            <tbody>
+              <tr><td>F12 nic tu nie da cwaniaczku xD</td><td>Najpierw 125 zł za sylwestra!</td></tr>
+              <tr><td>Pokój 404: Brak Przelewu</td><td>Miła próba z Inspect Element 😎</td></tr>
+              <tr><td>Spanie w wannie (0 zł)</td><td>Kliknij przycisk Zapłać jak człowiek xD</td></tr>
+            </tbody>
+          </table>
+
+          <!-- Subtle frosted veil -->
+          <div class="gs-frost-veil"></div>
+        </div>
+      </div>
+
+      <!-- Floating Paywall Card Centered Over the Blurred Sheet -->
+      <div class="paywall-overlay">
+        <section class="paywall-card" id="paywallCard" role="dialog" aria-labelledby="paywallTitle">
+          <!-- Toast feedback when user clicks locked toolbar/tabs -->
+          <div class="paywall-nudge" id="paywallNudge" aria-live="polite">
+            🔒 Najpierw odblokuj arkusz, aby przeglądać zakładki i komórki!
+          </div>
+
+          <div class="paywall-badge-row">
+            <span class="paywall-badge">
+              <span class="pulse-dot"></span>
+              ARKUSZ ZABLOKOWANY • PAYWALL
+            </span>
+          </div>
+
+          <div class="paywall-icon-wrap" aria-hidden="true">
+            <div class="paywall-sheet-icon">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#188038" stroke-width="2">
+                <rect x="4" y="11" width="16" height="10" rx="2" fill="#e6f4ea"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                <circle cx="12" cy="16" r="1.4" fill="#188038"/>
+              </svg>
+            </div>
+          </div>
+
+          <h1 id="paywallTitle" class="paywall-title">
+            Zapłać <span class="js-amount-text">125</span> złotych, aby zobaczyć pokoje
+          </h1>
+
+          <p class="paywall-desc">
+            Rozpiska pokoi na Sylwestra została już uzupełniona, ale podgląd arkusza <strong>Pokoje</strong> jest zablokowany do czasu opłacenia składki sylwestrowej.
+          </p>
+
+          <div class="paywall-summary">
+            <div class="pw-row">
+              <span class="pw-label">Dokument</span>
+              <span class="pw-val">📄 Pokoje (Arkusz1 + Arkusz2)</span>
+            </div>
+            <div class="pw-row">
+              <span class="pw-label">Status dostępu</span>
+              <span class="pw-val pw-status-unpaid">● Wymagana wpłata</span>
+            </div>
+            <div class="pw-row pw-row-total">
+              <span class="pw-label">Kwota odblokowania</span>
+              <span class="pw-total"><span class="js-amount-formatted">125,00</span> zł</span>
+            </div>
+          </div>
+
+          <button type="button" id="goToPayBtn" class="paywall-cta">
+            <span class="cta-main">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+              <span>Zapłać <span class="js-amount-formatted">125,00</span> zł</span>
+            </span>
+            <span class="cta-sub">Szybka płatność online (BLIK, Karta, Apple Pay, Google Pay)</span>
+          </button>
+
+          <button type="button" id="alreadyPaidBtn" class="paywall-secondary-link">
+            Przelałem/am już wcześniej — zweryfikuj dostęp →
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Sheet Tabs Bar (matches Arkusz1 / Arkusz2 from screenshot) -->
+    <footer class="gs-footer" data-locked-action="tabs">
+      <button type="button" class="gs-tab-icon" aria-label="Dodaj arkusz">+</button>
+      <button type="button" class="gs-tab-icon" aria-label="Wszystkie arkusze">☰</button>
+      <button type="button" class="gs-sheet-tab active">
+        <span>Arkusz1</span>
+        <span class="tab-caret">▾</span>
+      </button>
+      <button type="button" class="gs-sheet-tab">
+        <span>Arkusz2</span>
+        <span class="tab-caret">▾</span>
+      </button>
+      <div class="gs-footer-right hide-xs">
+        <span>🔒 Widok chroniony paywallem</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       REDIRECT TRANSITION LOADER (0.65s realistic gateway handoff)
+       ========================================================= -->
+  <div id="redirectOverlay" class="redirect-overlay" hidden aria-live="polite">
+    <div class="redirect-box">
+      <div class="redirect-spinner"></div>
+      <div class="redirect-title" id="redirectTitle">Przekierowywanie do bramki płatności…</div>
+      <div class="redirect-sub">Generowanie bezpiecznej sesji transakcyjnej (<span class="js-amount-formatted">125,00</span> PLN)</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: PAYU-STYLE POLISH PAYMENT GATEWAY (ZERO INPUTS!)
+       ========================================================= -->
+  <div id="checkoutView" class="view checkout-view" aria-label="Wybór metody płatności">
+    <div class="pg-topbar-accent"></div>
+
+    <header class="pg-header">
+      <div class="pg-header-inner">
+        <div class="pg-brand">
+          <!-- Iconic green rounded Polish gateway aesthetic without impersonating corporate legal text -->
+          <div class="pg-logo-pill" aria-label="Bramka płatności">
+            <span class="pg-logo-pay">ePay</span><span class="pg-logo-accent">24</span>
+          </div>
+          <span class=" pg-secure-chip">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span class="hide-xs">Bezpieczna transakcja</span><span class="show-xs-inline">Szyfrowane TLS</span>
+          </span>
+        </div>
+
+        <div class="pg-header-actions">
+          <span class="pg-lang">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 1 0 18 14.5 14.5 0 0 1 0-18"/></svg>
+            PL ▾
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="pg-container">
+      <!-- Left / Top Order Summary Sidebar -->
+      <aside class="pg-sidebar">
+        <div class="pg-order-card">
+          <div class="pg-merchant-header">
+            <div class="pg-merchant-icon">🥂</div>
+            <div>
+              <div class="pg-label-muted">Odbiorca płatności</div>
+              <div class="pg-merchant-name">Sylwester — Rozpiska Pokoi</div>
+            </div>
+          </div>
+
+          <div class="pg-divider"></div>
+
+          <div class="pg-order-details">
+            <div class="pg-detail-row">
+              <span class="pg-label-muted">Opis zamówienia</span>
+              <span class="pg-detail-val">Odblokowanie dostępu do arkusza <strong>Pokoje</strong> (Sylwester)</span>
+            </div>
+            <div class="pg-detail-row hide-mobile-compact">
+              <span class="pg-label-muted">Identyfikator</span>
+              <span class="pg-detail-mono">SYLW-POKOJE-125</span>
+            </div>
+          </div>
+
+          <div class="pg-total-box">
+            <span class="pg-total-label">Do zapłaty:</span>
+            <span class="pg-total-amount"><span class="js-amount-formatted">125,00</span> <small>PLN</small></span>
+          </div>
+
+          <button type="button" id="backToSheetBtn" class="pg-back-btn">
+            ← Anuluj i wróć do arkusza
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right / Main Payment Methods Panel -->
+      <section class="pg-main">
+        <div class="pg-panel">
+          <div class="pg-panel-head">
+            <h2 class="pg-heading">Wybierz metodę płatności</h2>
+            <p class="pg-subheading">Kliknij wybraną formę płatności, aby odblokować arkusz natychmiast po zatwierdzeniu.</p>
+          </div>
+
+          <!-- Group 1: Instant / Featured Methods -->
+          <div class="pg-section-label">Szybkie płatności mobilne i karty</div>
+          <div class="pg-methods-grid pg-featured-grid">
+            <!-- BLIK -->
+            <button type="button" class="pg-method-card pg-method-featured" data-method="BLIK" data-category="blik">
+              <span class="pg-popular-ribbon">Najpopularniejsze</span>
+              <div class="pg-badge-wrap">
+                <span class="brand-blik">blik<span class="blik-dot"></span></span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">BLIK</span>
+                <span class="pg-method-desc">Szybki kod z aplikacji banku</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <!-- Karta płatnicza -->
+            <button type="button" class="pg-method-card" data-method="Karta płatnicza (Visa / Mastercard)" data-category="card">
+              <div class="pg-badge-wrap">
+                <span class="brand-cards">
+                  <span class="visa-pill">VISA</span>
+                  <span class="mc-circles"><i class="mc-r"></i><i class="mc-y"></i></span>
+                </span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Karta płatnicza</span>
+                <span class="pg-method-desc">Visa, Mastercard, Maestro</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <!-- Apple Pay -->
+            <button type="button" class="pg-method-card" data-method="Apple Pay" data-category="apple">
+              <div class="pg-badge-wrap">
+                <span class="brand-applepay">
+                  <svg width="13" height="15" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.81-11.77-14.34-5.03-7.88-9.16-16.99-12.41-27.35-3.25-10.36-4.87-20.17-4.87-29.43 0-10.86 2.71-19.86 8.13-27.01 5.42-7.15 12.27-10.84 20.55-11.07 4.47 0 9.67 1.32 15.6 3.94 5.92 2.63 9.73 3.99 11.41 4.1 1.34 0 5.54-1.57 12.58-4.7 7.05-3.13 12.97-4.47 17.78-4.02 13.19 1.06 23.12 6.26 29.77 15.6-11.85 7.18-17.67 17.22-17.45 30.11.22 10.06 3.97 18.43 11.24 25.11 5.03 4.7 10.95 7.6 17.78 8.72-1.44 4.47-3.09 8.7-4.48 10.68zM119.22 31.01c0 7.89-2.89 15.25-8.66 22.07-6.95 8.13-15.36 12.83-24.49 12.09-.12-.95-.19-1.97-.19-3.05 0-7.58 3.29-15.69 9.14-22.34 2.92-3.35 6.63-6.13 11.13-8.35 4.5-2.21 8.76-3.44 12.79-3.68.19 1.12.28 2.21.28 3.26z"/></svg>
+                  <span>Pay</span>
+                </span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Apple Pay</span>
+                <span class="pg-method-desc">Zatwierdź przez Face ID / Touch ID</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <!-- Google Pay -->
+            <button type="button" class="pg-method-card" data-method="Google Pay" data-category="google">
+              <div class="pg-badge-wrap">
+                <span class="brand-gpay"><b class="g-blue">G</b> Pay</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Google Pay</span>
+                <span class="pg-method-desc">Szybka płatność kontem Google</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+          </div>
+
+          <!-- Group 2: Fast Online Bank Transfers (Pay-By-Link) -->
+          <div class="pg-section-label">Szybki przelew online (wybierz swój bank)</div>
+          <div class="pg-banks-grid">
+            <button type="button" class="pg-bank-tile" data-method="mTransfer (mBank)" data-category="bank">
+              <span class="bank-swatch sw-mbank">mBank</span>
+              <span class="bank-caption">mTransfer</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Płacę z iPKO (PKO BP)" data-category="bank">
+              <span class="bank-swatch sw-ipko">iPKO</span>
+              <span class="bank-caption">PKO BP</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Płacę z ING" data-category="bank">
+              <span class="bank-swatch sw-ing">ING</span>
+              <span class="bank-caption">Moje ING</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Santander Przelew24" data-category="bank">
+              <span class="bank-swatch sw-santander">Santander</span>
+              <span class="bank-caption">Przelew24</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Pekao24Przelew" data-category="bank">
+              <span class="bank-swatch sw-pekao">Pekao</span>
+              <span class="bank-caption">Pekao24</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Millennium" data-category="bank">
+              <span class="bank-swatch sw-millennium">Millennium</span>
+              <span class="bank-caption">Bankowość</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Alior Bank" data-category="bank">
+              <span class="bank-swatch sw-alior">Alior</span>
+              <span class="bank-caption">Płacę z Alior</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="BNP Paribas" data-category="bank">
+              <span class="bank-swatch sw-bnp">BNP</span>
+              <span class="bank-caption">BNP Paribas</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Credit Agricole" data-category="bank">
+              <span class="bank-swatch sw-ca">CA24</span>
+              <span class="bank-caption">Credit Agricole</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="VeloBank" data-category="bank">
+              <span class="bank-swatch sw-velo">Velo</span>
+              <span class="bank-caption">VeloBank</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Inteligo" data-category="bank">
+              <span class="bank-swatch sw-inteligo">Inteligo</span>
+              <span class="bank-caption">Płacę z Inteligo</span>
+            </button>
+            <button type="button" class="pg-bank-tile" data-method="Revolut Pay" data-category="revolut">
+              <span class="bank-swatch sw-revolut">Revolut</span>
+              <span class="bank-caption">Revolut Pay</span>
+            </button>
+          </div>
+
+          <!-- Group 3: Wallets, BNPL, Installments & Traditional -->
+          <div class="pg-section-label">Portfele elektroniczne, płatności odroczone i raty</div>
+          <div class="pg-methods-grid pg-more-grid">
+            <button type="button" class="pg-method-card pg-method-compact" data-method="PayPo (Zapłać za 30 dni)" data-category="paypo">
+              <div class="pg-badge-wrap">
+                <span class="brand-pill pill-paypo">PayPo</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">PayPo — zapłać za 30 dni</span>
+                <span class="pg-method-desc">Baw się w Sylwestra, zapłać w styczniu</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <button type="button" class="pg-method-card pg-method-compact" data-method="Twisto / Płacę później" data-category="paypo">
+              <div class="pg-badge-wrap">
+                <span class="brand-pill pill-twisto">twisto</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Twisto — kup teraz, zapłać później</span>
+                <span class="pg-method-desc">Do 45 dni bez dodatkowych opłat</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <button type="button" class="pg-method-card pg-method-compact" data-method="Raty 0% (10 × 12,50 zł)" data-category="raty">
+              <div class="pg-badge-wrap">
+                <span class="brand-pill pill-raty">Raty 0%</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Raty online 0%</span>
+                <span class="pg-method-desc js-raty-desc">10 rat × 12,50 zł (RRSO 0%)</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <button type="button" class="pg-method-card pg-method-compact" data-method="PayPal" data-category="paypal">
+              <div class="pg-badge-wrap">
+                <span class="brand-pill pill-paypal">PayPal</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">PayPal</span>
+                <span class="pg-method-desc">Płatność portfelem PayPal</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <button type="button" class="pg-method-card pg-method-compact" data-method="Visa Mobile" data-category="card">
+              <div class="pg-badge-wrap">
+                <span class="brand-pill pill-visamobile">VISA Mobile</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Visa Mobile</span>
+                <span class="pg-method-desc">Potwierdzenie w aplikacji mobilnej</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+
+            <button type="button" class="pg-method-card pg-method-compact" data-method="Przelew tradycyjny (druczek pocztowy)" data-category="druczek">
+              <div class="pg-badge-wrap">
+                <span class="brand-pill pill-wire">Przelew</span>
+              </div>
+              <div class="pg-method-info">
+                <span class="pg-method-title">Przelew tradycyjny / Poczta</span>
+                <span class="pg-method-desc">Księgowanie do 2 dni roboczych</span>
+              </div>
+              <span class="pg-chevron">›</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRANK REVEAL MODAL ("nie no trolluje xD zaraz wpadna normalnie")
+       ========================================================= -->
+  <div id="prankModal" class="prank-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="prankHeadline">
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="prank-modal-card">
+      <div class="prank-emoji-burst" aria-hidden="true">😂🎉🥂</div>
+
+      <div class="prank-picked-chip" id="prankPickedMethod">
+        Wybrano: BLIK
+      </div>
+
+      <h2 id="prankHeadline" class="prank-headline">
+        nie no trolluję xD<br />
+        <span>zaraz wpadną normalnie</span>
+      </h2>
+
+      <p class="prank-quip" id="prankQuip">
+        Spokojnie, chowaj ten kodzik — tu nic się nie płaci! Ale jak jeszcze nie przelałeś/aś tych 125 zł za sylwestra, to potraktuj to jako subtelną przypominajkę 👀💸
+      </p>
+
+      <div class="prank-actions">
+        <button type="button" id="tryAnotherMethodBtn" class="prank-btn-primary">
+          Sprawdź inną metodę płatności 😂
+        </button>
+        <button type="button" id="prankBackSheetBtn" class="prank-btn-secondary">
+          Wróć do wyblurowanego arkusza
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
