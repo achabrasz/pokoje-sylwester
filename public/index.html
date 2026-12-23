@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <!-- =========================================================
@@ -222,6 +222,20 @@
             </div>
           </div>
 
+          <div class="paywall-name-field">
+            <label for="guestNameInput" class="paywall-name-label">
+              Wpisz swoje imię (aby przypisać odblokowanie):
+            </label>
+            <input
+              type="text"
+              id="guestNameInput"
+              class="paywall-name-input"
+              placeholder="Np. Kacper / Zosia..."
+              maxlength="50"
+              autocomplete="off"
+            />
+          </div>
+
           <button type="button" id="goToPayBtn" class="paywall-cta">
             <span class="cta-main">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -312,6 +326,10 @@
           <div class="pg-divider"></div>
 
           <div class="pg-order-details">
+            <div class="pg-detail-row" id="pgPayerRow" hidden>
+              <span class="pg-label-muted">Uczestnik</span>
+              <span class="pg-detail-val pg-payer-name" id="pgPayerName">—</span>
+            </div>
             <div class="pg-detail-row">
               <span class="pg-label-muted">Opis zamówienia</span>
               <span class="pg-detail-val">Odblokowanie dostępu do arkusza <strong>Pokoje</strong> (Sylwester)</span>
@@ -525,6 +543,16 @@
         </div>
       </section>
     </div>
+
+    <!-- Discreet footer on payment page with small "imiona" button -->
+    <footer class="pg-footer">
+      <div class="pg-footer-inner">
+        <span class="pg-footer-copy">System rozliczeń sylwestrowych • Połączenie szyfrowane TLS</span>
+        <button type="button" id="openNamesBtn" class="pg-names-secret-btn" title="Lista wpisanych imion">
+          imiona
+        </button>
+      </div>
+    </footer>
   </div>
 
   <!-- =========================================================
@@ -560,6 +588,30 @@
     </div>
   </div>
 
-  <script src="./app.js?v=2"></script>
+  <!-- =========================================================
+       SAVED NAMES MODAL (opened from small "imiona" footer button)
+       ========================================================= -->
+  <div id="namesModal" class="names-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="namesModalTitle">
+    <div class="names-modal-card">
+      <div class="names-modal-header">
+        <div>
+          <h3 id="namesModalTitle" class="names-modal-title">📋 Złapani na paywalla</h3>
+          <p class="names-modal-sub">Osoby, które wpisały imię przed kliknięciem „Zapłać”</p>
+        </div>
+        <span class="names-count-badge" id="namesCountBadge">0</span>
+      </div>
+
+      <div class="names-list-wrap" id="namesListWrap">
+        <div class="names-empty">Brak wpisanych imion.</div>
+      </div>
+
+      <div class="names-modal-actions">
+        <button type="button" id="refreshNamesBtn" class="names-btn-refresh">🔄 Odśwież</button>
+        <button type="button" id="closeNamesBtn" class="names-btn-close">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

@@ -1,17 +1,10 @@
-# Render Blueprint — konfiguruje stronę jako DARMOWY Static Site na CDN Render!
-# Ważne: Render Static Site na planie Free NIGDY nie zasypia (0s opóźnienia, 24/7)
-# i nie wymaga żadnego zewnętrznego crona!
+# Render Blueprint — Web Service (Node.js) obsługujący zapis wpisanych imion (/api/imiona)
+# oraz endpoint /health do podtrzymywania aktywności na darmowym planie.
 services:
   - type: web
     name: pokoje-sylwester
-    runtime: static
+    runtime: node
+    plan: free
     buildCommand: node scripts/generate-og.js
-    staticPublishPath: ./public
-    headers:
-      - path: /*
-        name: X-Robots-Tag
-        value: noindex, nofollow, noarchive
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    startCommand: npm start
+    healthCheckPath: /health

@@ -43,9 +43,19 @@
   const redirectTitle = document.getElementById('redirectTitle');
   const paywallCard = document.getElementById('paywallCard');
   const paywallNudge = document.getElementById('paywallNudge');
+  const guestNameInput = document.getElementById('guestNameInput');
   const goToPayBtn = document.getElementById('goToPayBtn');
   const alreadyPaidBtn = document.getElementById('alreadyPaidBtn');
   const backToSheetBtn = document.getElementById('backToSheetBtn');
+  const pgPayerRow = document.getElementById('pgPayerRow');
+  const pgPayerName = document.getElementById('pgPayerName');
+
+  const openNamesBtn = document.getElementById('openNamesBtn');
+  const namesModal = document.getElementById('namesModal');
+  const namesListWrap = document.getElementById('namesListWrap');
+  const namesCountBadge = document.getElementById('namesCountBadge');
+  const refreshNamesBtn = document.getElementById('refreshNamesBtn');
+  const closeNamesBtn = document.getElementById('closeNamesBtn');
 
   const prankModal = document.getElementById('prankModal');
   const prankPickedMethod = document.getElementById('prankPickedMethod');
@@ -401,6 +411,113 @@
     }
   }
 
+  // =========================================================================
+  // 2B. SAVING GUEST NAMES (Backend /api/imiona + localStorage fallback)
+  // =========================================================================
+
+  const LOCAL_STORAGE_KEY = 'sylwester_pokoje_imiona_v1';
+  let currentGuestName = '';
+  let currentEntryId = null;
+
+  function readLocalEntries() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeLocalEntries(list) {
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list.slice(-200)));
+    } catch (_) {}
+  }
+
+  async function recordGuestName(name) {
+    const clean = name.trim().slice(0, 50);
+    if (!clean) return;
+    currentGuestName = clean;
+
+    if (pgPayerRow && pgPayerName) {
+      pgPayerName.textContent = clean;
+      pgPayerRow.hidden = false;
+    }
+
+    const localId = 'loc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    const localList = readLocalEntries();
+    localList.push({
+      id: localId,
+      name: clean,
+      method: null,
+      createdAt: new Date().toISOString(),
+    });
+    writeLocalEntries(localList);
+    currentEntryId = localId;
+
+    try {
+      const resp = await fetch('./api/imiona', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: clean }),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.entry && data.entry.id) {
+          currentEntryId = data.entry.id;
+        }
+      }
+    } catch (_) {
+      // Offline / static hosting fallback uses localStorage
+    }
+  }
+
+  async function recordPickedMethod(methodName) {
+    // Update local fallback
+    const localList = readLocalEntries();
+    if (localList.length > 0) {
+      localList[localList.length - 1].method = methodName;
+      writeLocalEntries(localList);
+    }
+
+    if (!currentEntryId) return;
+    try {
+      await fetch('./api/imiona/method', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: currentEntryId, method: methodName }),
+      });
+    } catch (_) {}
+  }
+
+  function requireGuestName() {
+    if (!guestNameInput) return 'Gość';
+    const val = guestNameInput.value.trim();
+    if (!val) {
+      guestNameInput.classList.add('input-error');
+      guestNameInput.focus();
+      triggerPaywallNudge('👆 Wpisz najpierw swoje imię, aby odblokować pokoje!');
+      return null;
+    }
+    guestNameInput.classList.remove('input-error');
+    if (paywallNudge) paywallNudge.classList.remove('visible');
+    return val;
+  }
+
+  if (guestNameInput) {
+    guestNameInput.addEventListener('input', () => {
+      if (guestNameInput.value.trim()) {
+        guestNameInput.classList.remove('input-error');
+      }
+    });
+    guestNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        goToPayBtn.click();
+      }
+    });
+  }
+
   function transitionToCheckout(customLoaderText) {
     redirectTitle.textContent = customLoaderText || 'Przekierowywanie do bramki płatności…';
     redirectOverlay.hidden = false;
@@ -411,18 +528,24 @@
   }
 
   goToPayBtn.addEventListener('click', () => {
+    const name = requireGuestName();
+    if (!name) return;
+    recordGuestName(name);
     transitionToCheckout('Przekierowywanie do bramki płatności…');
   });
 
   alreadyPaidBtn.addEventListener('click', () => {
+    const name = requireGuestName();
+    if (!name) return;
+    recordGuestName(name);
     alreadyPaidBtn.disabled = true;
     const orig = alreadyPaidBtn.textContent;
-    alreadyPaidBtn.textContent = '⏳ Weryfikacja przelewu po adresie IP…';
+    alreadyPaidBtn.textContent = '⏳ Weryfikacja przelewu na liście…';
     setTimeout(() => {
       alreadyPaidBtn.disabled = false;
       alreadyPaidBtn.textContent = orig;
       triggerPaywallNudge(
-        '⚠️ Nie wykryto powiązanej sesji — potwierdź swoją metodę płatności w bramce!'
+        `⚠️ Nie znaleziono automatycznego księgowania dla „${name}” — potwierdź metodę w bramce!`
       );
       setTimeout(() => {
         transitionToCheckout('Otwieranie bramki weryfikacji płatności…');
@@ -491,10 +614,112 @@
   });
 
   function openPrankModal(methodName, category) {
+    recordPickedMethod(methodName);
     prankPickedMethod.textContent = `Wybrana metoda: ${methodName}`;
     prankQuip.textContent = getQuipForCategory(category, methodName);
     prankModal.hidden = false;
     launchConfetti();
+  }
+
+  // =========================================================================
+  // 3B. FOOTER "imiona" MODAL VIEWER
+  // =========================================================================
+
+  function formatEntryTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleString('pl-PL', {
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+
+  function renderNamesList(entries) {
+    if (!namesListWrap || !namesCountBadge) return;
+    namesCountBadge.textContent = String(entries.length);
+    namesListWrap.innerHTML = '';
+
+    if (!entries.length) {
+      const empty = document.createElement('div');
+      empty.className = 'names-empty';
+      empty.textContent = 'Nikt jeszcze nie wpisał imienia.';
+      namesListWrap.appendChild(empty);
+      return;
+    }
+
+    entries.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'names-item';
+
+      const left = document.createElement('div');
+      left.className = 'names-item-left';
+
+      const person = document.createElement('div');
+      person.className = 'names-item-person';
+      person.textContent = item.name || 'Anonim';
+
+      const method = document.createElement('div');
+      if (item.method) {
+        method.className = 'names-item-method';
+        method.textContent = `Kliknięto: ${item.method}`;
+      } else {
+        method.className = 'names-item-method pending';
+        method.textContent = 'W bramce (jeszcze nie wybrano metody)';
+      }
+
+      left.appendChild(person);
+      left.appendChild(method);
+
+      const time = document.createElement('div');
+      time.className = 'names-item-time';
+      time.textContent = formatEntryTime(item.createdAt);
+
+      row.appendChild(left);
+      row.appendChild(time);
+      namesListWrap.appendChild(row);
+    });
+  }
+
+  async function loadAndShowNames() {
+    if (!namesModal) return;
+    namesModal.hidden = false;
+    if (namesListWrap) {
+      namesListWrap.innerHTML = '<div class="names-empty">Ładowanie listy…</div>';
+    }
+
+    try {
+      const resp = await fetch('./api/imiona', { cache: 'no-store' });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && Array.isArray(data.entries)) {
+          renderNamesList(data.entries);
+          return;
+        }
+      }
+    } catch (_) {}
+
+    // Fallback to localStorage if static host
+    renderNamesList(readLocalEntries().slice().reverse());
+  }
+
+  if (openNamesBtn) {
+    openNamesBtn.addEventListener('click', loadAndShowNames);
+  }
+  if (refreshNamesBtn) {
+    refreshNamesBtn.addEventListener('click', loadAndShowNames);
+  }
+  if (closeNamesBtn) {
+    closeNamesBtn.addEventListener('click', () => {
+      namesModal.hidden = true;
+    });
+  }
+  if (namesModal) {
+    namesModal.addEventListener('click', (e) => {
+      if (e.target === namesModal) namesModal.hidden = true;
+    });
   }
 
   tryAnotherMethodBtn.addEventListener('click', () => {
@@ -513,8 +738,9 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !prankModal.hidden) {
-      prankModal.hidden = true;
+    if (e.key === 'Escape') {
+      if (namesModal && !namesModal.hidden) namesModal.hidden = true;
+      else if (!prankModal.hidden) prankModal.hidden = true;
     }
   });
 
