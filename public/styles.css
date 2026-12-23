@@ -480,52 +480,13 @@ button {
 #sheetCanvas {
   display: block;
   filter: blur(5.2px);
-  transform: scale(1.01);
-  transform-origin: top left;
 }
 
 .gs-frost-veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at center,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(248, 250, 252, 0.14) 100%
-  );
+  background: rgba(255, 255, 255, 0.2);
   pointer-events: none;
-}
-
-/* Live collaborator cursors behind paywall */
-.live-cursor {
-  position: absolute;
-  width: 98px;
-  height: 22px;
-  border: 2px solid #f43f5e;
-  pointer-events: none;
-  transition: top 0.85s cubic-bezier(0.22, 1, 0.36, 1), left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  opacity: 0.72;
-  filter: blur(0.6px);
-}
-
-.cursor-two {
-  border-color: #0d9488;
-}
-
-.live-cursor-tag {
-  position: absolute;
-  top: -17px;
-  left: -2px;
-  background: #f43f5e;
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 3px 3px 3px 0;
-  white-space: nowrap;
-}
-
-.cursor-two .live-cursor-tag {
-  background: #0d9488;
 }
 
 /* Decoy table hidden visually, only visible if someone pokes around F12 DOM */
@@ -557,9 +518,7 @@ button {
   position: relative;
   width: 100%;
   max-width: 455px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #ffffff;
   border: 1px solid rgba(24, 128, 56, 0.22);
   border-radius: 20px;
   padding: 26px 26px 22px;
@@ -567,30 +526,6 @@ button {
     0 22px 50px -12px rgba(15, 23, 42, 0.24),
     0 4px 16px rgba(15, 23, 42, 0.08);
   text-align: center;
-  animation: cardPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes cardPop {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.paywall-card.shake {
-  animation: attentionShake 0.42s ease;
-}
-
-@keyframes attentionShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-7px); }
-  40% { transform: translateX(7px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
 }
 
 .paywall-nudge {
@@ -634,14 +569,6 @@ button {
   height: 7px;
   border-radius: 50%;
   background: #d97706;
-  box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7);
-  animation: pulseDot 1.8s infinite;
-}
-
-@keyframes pulseDot {
-  0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6); }
-  70% { box-shadow: 0 0 0 7px rgba(217, 119, 6, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
 }
 
 .paywall-icon-wrap {

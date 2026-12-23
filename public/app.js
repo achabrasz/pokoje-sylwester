@@ -67,8 +67,6 @@
   const rowHeadersEl = document.getElementById('rowHeaders');
   const canvas = document.getElementById('sheetCanvas');
   const viewport = document.getElementById('canvasViewport');
-  const cursor1 = document.getElementById('liveCursor1');
-  const cursor2 = document.getElementById('liveCursor2');
 
   // =========================================================================
   // 1. SPREADSHEET GRID & BLURRED CANVAS RENDERER
@@ -301,8 +299,6 @@
     ctx.strokeStyle = '#1a73e8';
     ctx.lineWidth = 2;
     ctx.strokeRect(1, 1, currentColWidths[0] - 2, ROW_H - 2);
-
-    positionLiveCursors();
   }
 
   function drawPill(ctx, x, y, w, h, r) {
@@ -317,38 +313,6 @@
     ctx.fill();
   }
 
-  // Animated fake collaborator cursors moving across room blocks
-  const cursorTargets1 = [
-    [3, 2], [4, 3], [5, 11], [3, 12], [6, 2], [4, 21]
-  ];
-  const cursorTargets2 = [
-    [7, 3], [8, 12], [5, 22], [6, 30], [4, 13], [3, 30]
-  ];
-  let cursorStep = 0;
-
-  function positionLiveCursors() {
-    if (!colOffsets.length) return;
-    const [c1, r1] = cursorTargets1[cursorStep % cursorTargets1.length];
-    const [c2, r2] = cursorTargets2[cursorStep % cursorTargets2.length];
-
-    if (cursor1 && colOffsets[c1] !== undefined) {
-      cursor1.style.left = colOffsets[c1] + 'px';
-      cursor1.style.top = r1 * ROW_H + 'px';
-      cursor1.style.width = currentColWidths[c1] + 'px';
-    }
-    if (cursor2 && colOffsets[c2] !== undefined) {
-      cursor2.style.left = colOffsets[c2] + 'px';
-      cursor2.style.top = r2 * ROW_H + 'px';
-      cursor2.style.width = currentColWidths[c2] + 'px';
-    }
-  }
-
-  setInterval(() => {
-    if (!sheetView.classList.contains('active')) return;
-    cursorStep++;
-    positionLiveCursors();
-  }, 3200);
-
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
@@ -359,21 +323,11 @@
   // 2. SHEET LOCKED INTERACTIONS & NAVIGATION TO PAYMENT GATEWAY
   // =========================================================================
 
-  let nudgeTimer = null;
   function triggerPaywallNudge(message) {
     if (paywallNudge) {
       paywallNudge.textContent = message;
       paywallNudge.classList.add('visible');
     }
-    paywallCard.classList.remove('shake');
-    // Force reflow to restart shake animation
-    void paywallCard.offsetWidth;
-    paywallCard.classList.add('shake');
-
-    clearTimeout(nudgeTimer);
-    nudgeTimer = setTimeout(() => {
-      paywallCard.classList.remove('shake');
-    }, 500);
   }
 
   document.querySelectorAll('[data-locked-action]').forEach((el) => {
@@ -519,43 +473,55 @@
   }
 
   function transitionToCheckout(customLoaderText) {
-    redirectTitle.textContent = customLoaderText || 'Przekierowywanie do bramki płatności…';
+    if (!redirectOverlay) {
+      showView('checkout', true);
+      return;
+    }
+    if (redirectTitle) {
+      redirectTitle.textContent = customLoaderText || 'Przekierowywanie do bramki płatności…';
+    }
     redirectOverlay.hidden = false;
     setTimeout(() => {
       redirectOverlay.hidden = true;
       showView('checkout', true);
-    }, 620);
+    }, 450);
   }
 
-  goToPayBtn.addEventListener('click', () => {
-    const name = requireGuestName();
-    if (!name) return;
-    recordGuestName(name);
-    transitionToCheckout('Przekierowywanie do bramki płatności…');
-  });
+  if (goToPayBtn) {
+    goToPayBtn.addEventListener('click', () => {
+      const name = requireGuestName();
+      if (!name) return;
+      recordGuestName(name);
+      transitionToCheckout('Przekierowywanie do bramki płatności…');
+    });
+  }
 
-  alreadyPaidBtn.addEventListener('click', () => {
-    const name = requireGuestName();
-    if (!name) return;
-    recordGuestName(name);
-    alreadyPaidBtn.disabled = true;
-    const orig = alreadyPaidBtn.textContent;
-    alreadyPaidBtn.textContent = '⏳ Weryfikacja przelewu na liście…';
-    setTimeout(() => {
-      alreadyPaidBtn.disabled = false;
-      alreadyPaidBtn.textContent = orig;
-      triggerPaywallNudge(
-        `⚠️ Nie znaleziono automatycznego księgowania dla „${name}” — potwierdź metodę w bramce!`
-      );
+  if (alreadyPaidBtn) {
+    alreadyPaidBtn.addEventListener('click', () => {
+      const name = requireGuestName();
+      if (!name) return;
+      recordGuestName(name);
+      alreadyPaidBtn.disabled = true;
+      const orig = alreadyPaidBtn.textContent;
+      alreadyPaidBtn.textContent = '⏳ Weryfikacja przelewu na liście…';
       setTimeout(() => {
-        transitionToCheckout('Otwieranie bramki weryfikacji płatności…');
-      }, 950);
-    }, 750);
-  });
+        alreadyPaidBtn.disabled = false;
+        alreadyPaidBtn.textContent = orig;
+        triggerPaywallNudge(
+          `⚠️ Nie znaleziono automatycznego księgowania dla „${name}” — potwierdź metodę w bramce!`
+        );
+        setTimeout(() => {
+          transitionToCheckout('Otwieranie bramki weryfikacji płatności…');
+        }, 950);
+      }, 750);
+    });
+  }
 
-  backToSheetBtn.addEventListener('click', () => {
-    showView('sheet', true);
-  });
+  if (backToSheetBtn) {
+    backToSheetBtn.addEventListener('click', () => {
+      showView('sheet', true);
+    });
+  }
 
   window.addEventListener('popstate', () => {
     if (window.location.hash === '#platnosc') {
@@ -594,30 +560,25 @@
     }
   }
 
-  let activeLoadingTile = null;
-
   document.querySelectorAll('[data-method]').forEach((tile) => {
     tile.addEventListener('click', () => {
-      if (activeLoadingTile) return;
       const method = tile.getAttribute('data-method') || 'Płatność online';
       const category = tile.getAttribute('data-category') || 'other';
-
-      activeLoadingTile = tile;
-      tile.classList.add('is-loading');
-
-      setTimeout(() => {
-        tile.classList.remove('is-loading');
-        activeLoadingTile = null;
-        openPrankModal(method, category);
-      }, 300);
+      openPrankModal(method, category);
     });
   });
 
   function openPrankModal(methodName, category) {
     recordPickedMethod(methodName);
-    prankPickedMethod.textContent = `Wybrana metoda: ${methodName}`;
-    prankQuip.textContent = getQuipForCategory(category, methodName);
-    prankModal.hidden = false;
+    if (prankPickedMethod) {
+      prankPickedMethod.textContent = `Wybrana metoda: ${methodName}`;
+    }
+    if (prankQuip) {
+      prankQuip.textContent = getQuipForCategory(category, methodName);
+    }
+    if (prankModal) {
+      prankModal.hidden = false;
+    }
     launchConfetti();
   }
 
@@ -722,20 +683,26 @@
     });
   }
 
-  tryAnotherMethodBtn.addEventListener('click', () => {
-    prankModal.hidden = true;
-  });
-
-  prankBackSheetBtn.addEventListener('click', () => {
-    prankModal.hidden = true;
-    showView('sheet', true);
-  });
-
-  prankModal.addEventListener('click', (e) => {
-    if (e.target === prankModal) {
+  if (tryAnotherMethodBtn) {
+    tryAnotherMethodBtn.addEventListener('click', () => {
       prankModal.hidden = true;
-    }
-  });
+    });
+  }
+
+  if (prankBackSheetBtn) {
+    prankBackSheetBtn.addEventListener('click', () => {
+      prankModal.hidden = true;
+      showView('sheet', true);
+    });
+  }
+
+  if (prankModal) {
+    prankModal.addEventListener('click', (e) => {
+      if (e.target === prankModal) {
+        prankModal.hidden = true;
+      }
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
